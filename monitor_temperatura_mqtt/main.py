@@ -334,8 +334,12 @@ def gerenciar_rede():
         if time.ticks_diff(agora, ultima_wifi) >= WIFI_RETENTAR_MS:
             ultima_wifi = agora
             try:
+                try:
+                    wlan.disconnect()    # cancela tentativa anterior pendurada
+                except OSError:
+                    pass
                 wlan.connect(config.WIFI_SSID, config.WIFI_SENHA)
-                print("Conectando ao Wi-Fi...")
+                print("Conectando ao Wi-Fi '{}'...".format(config.WIFI_SSID))
             except OSError as e:
                 print("Wi-Fi falhou:", e)
         return
@@ -443,10 +447,10 @@ try:
 
                 log("Atual: {:.1f} C | Media: {:.1f} C | Umidade: {:.0f} % | "
                     "Alarme: {} | Buzzer: {} | Limite: {:.1f}".format(
-                          temp, media, umid,
-                          "ATIVO" if alarme else "desligado",
-                          "mudo" if buzzer_mudo else "ligado",
-                          LIMITE))
+                        temp, media, umid,
+                        "ATIVO" if alarme else "desligado",
+                        "mudo" if buzzer_mudo else "ligado",
+                        LIMITE))
 
         # LED, buzzer e tela atualizam sozinhos, cada um no seu ritmo
         pisca_led.atualizar()
