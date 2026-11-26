@@ -1,0 +1,6 @@
+streamlit>=1.50
+pandas
+altair
+pyserial
+paho-mqtt>=2.0
+openpyxl
